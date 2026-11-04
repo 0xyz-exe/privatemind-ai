@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 export default function SettingsPage() {
   const [health, setHealth] = useState<HealthStatus | null>(null);
+  const [healthError, setHealthError] = useState<boolean>(false);
 
   useEffect(() => {
     checkHealth();
@@ -17,6 +18,7 @@ export default function SettingsPage() {
       setHealth(status);
     } catch (error) {
       console.error('Health check failed:', error);
+      setHealthError(true);
     }
   }
 
@@ -57,6 +59,8 @@ export default function SettingsPage() {
                 </span>
               </div>
             </div>
+          ) : healthError ? (
+            <p className="text-sm text-red-600">Backend unreachable</p>
           ) : (
             <p className="text-sm text-muted-foreground">Loading...</p>
           )}
